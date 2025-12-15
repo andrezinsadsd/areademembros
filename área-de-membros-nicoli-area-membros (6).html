@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área de Membros Nicoli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-color: #e50914;
+            --secondary-color: #221f1f;
+            --bg-color: #000000;
+            --text-color: #ffffff;
+        }
+        
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        .primary-bg { background-color: var(--primary-color) !important; }
+        .secondary-bg { background-color: var(--secondary-color) !important; }
+        
+        .module-card {
+            transition: all 0.3s ease;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal {
+            backdrop-filter: blur(10px);
+        }
+        
+        .search-input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loginPage" class="min-h-screen flex items-center justify-center fade-in" 
+         style="background-image: url('https://i.ibb.co/cSHLqwgF/Image-202512151308.jpg'); background-size: cover; background-position: center;">
+        
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+        
+        <div class="relative z-10 bg-black bg-opacity-80 backdrop-blur-sm p-8 rounded-xl max-w-md w-full mx-4">
+            <div class="text-center mb-6">
+                     <img src="https://i.ibb.co/cSHLqwgF/Image-202512151308.jpg" alt="Logo" class="h-12 mx-auto">
+                   </div>
+            
+            <div class="text-center mb-6">
+                <h1 class="text-2xl font-bold mb-2" style="color: var(--text-color);">
+                    Acesse sua área de membros
+                </h1>
+                <p class="text-gray-300">Faça login para acessar todo o conteúdo exclusivo</p>
+            </div>
+            
+            <form onsubmit="login(event)" class="space-y-4">
+                <input type="email" placeholder="Seu email" 
+                       class="w-full p-3 bg-gray-800 bg-opacity-50 border border-gray-600 rounded text-white placeholder-gray-400 focus:outline-none focus:border-purple-500" 
+                       required>
+                <input type="password" placeholder="Sua senha" 
+                       class="w-full p-3 bg-gray-800 bg-opacity-50 border border-gray-600 rounded text-white placeholder-gray-400 focus:outline-none focus:border-purple-500" 
+                       required>
+                <button type="submit" 
+                        class="w-full p-3 rounded font-semibold transition-all hover:opacity-90"
+                        style="background-color: var(--primary-color); color: var(--text-color);">
+                    Entrar na Área de Membros
+                </button>
+            </form>
+            
+            <div class="text-center mt-6">
+                <a href="#" class="text-sm hover:underline" style="color: var(--secondary-color);">
+                    Esqueceu sua senha?
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="membersArea" class="hidden fade-in">
+        <header class="primary-bg p-4 shadow-lg">
+            <div class="container mx-auto">
+                <div class="header-content flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <img src="https://i.ibb.co/cSHLqwgF/Image-202512151308.jpg" alt="Logo" class="h-8">
+                        <h1 class="text-xl font-bold" style="color: var(--text-color);">
+                            Área de Membros Nicoli
+                        </h1>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="hidden md:flex items-center gap-2 search-input rounded-lg px-3 py-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                            </svg>
+                            <input type="text" 
+                                   placeholder="Buscar módulos..." 
+                                   class="bg-transparent border-none outline-none text-sm placeholder-gray-300"
+                                   style="color: var(--text-color);"
+                                   onkeyup="searchModules(this.value)">
+                        </div>
+                        
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                </svg>
+                            </div>
+                            <button onclick="logout()" 
+                                    class="text-white hover:bg-white hover:bg-opacity-10 p-2 rounded transition-colors"
+                                    style="color: var(--text-color);">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="h-48 md:h-64 bg-cover bg-center relative" style="background-image: url('https://i.ibb.co/cSHLqwgF/Image-202512151308.jpg');">
+                 <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end">
+                     <div class="container mx-auto p-6">
+                         <h2 class="text-3xl font-bold mb-2" style="color: var(--text-color);">
+                             Área de Membros Nicoli
+                         </h2>
+                         <p class="text-lg opacity-90" style="color: var(--text-color);">
+                             Acesse todo o conteúdo exclusivo do seu curso
+                         </p>
+                     </div>
+                 </div>
+               </div>
+
+        <main class="container mx-auto p-6">
+            
+            
+            <div id="modulesGrid" class="module-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                     
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765810095052')">
+          <div class="relative">
+            <img src="https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg" alt="Módulo 1: Fundamentos de IA para Geração de Renda no YouTube" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Módulo 1: Fundamentos de IA para Geração de Renda no YouTube</h3>
+            <p className="text-sm text-gray-400 mb-4"></p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765810145872')">
+          <div class="relative">
+            <img src="https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg" alt="Aula 2: Mentalidade e Monetização" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 2: Mentalidade e Monetização</h3>
+            <p className="text-sm text-gray-400 mb-4">Entendendo o Programa de Parcerias do YouTube (YPP) e o Google AdSense</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765810345483')">
+          <div class="relative">
+            <img src="https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg" alt="Aula 3: Ética e Diretrizes do YouTube para Conteúdo Criado por IA" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 3: Ética e Diretrizes do YouTube para Conteúdo Criado por IA</h3>
+            <p className="text-sm text-gray-400 mb-4">Ética e Diretrizes do YouTube para Conteúdo Criado por IA</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765810411940')">
+          <div class="relative">
+            <img src="https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg" alt="Aula 4: Introdução às Categorias de IAs que Serão Usadas" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 4: Introdução às Categorias de IAs que Serão Usadas</h3>
+            <p className="text-sm text-gray-400 mb-4">Introdução às Categorias de IAs que Serão Usadas</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765810697856')">
+          <div class="relative">
+            <img src="https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg" alt="Módulo 2: Arsenal de IAs Gratuitas para Conteúdo de Texto e Roteiro " class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Módulo 2: Arsenal de IAs Gratuitas para Conteúdo de Texto e Roteiro </h3>
+            <p className="text-sm text-gray-400 mb-4">Este é o módulo onde você aprenderá a usar as IAs de linguagem para criar a base do seu conteúdo: o roteiro otimizado e as ideias que o YouTube adora. O roteiro é o ponto de partida de tudo.</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765810905091')">
+          <div class="relative">
+            <img src="https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg" alt="Aula 2: O Segredo do Prompt Perfeito para Roteiros" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 2: O Segredo do Prompt Perfeito para Roteiros</h3>
+            <p className="text-sm text-gray-400 mb-4">Objetivo: Ensinar a arte de comandar a IA para gerar um roteiro estruturado, envolvente e pronto para a narração.</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765811327255')">
+          <div class="relative">
+            <img src="https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg" alt="Aula 3: Usando IAs para SEO do YouTube: Otimizando Títulos, Descrições e Tags" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 3: Usando IAs para SEO do YouTube: Otimizando Títulos, Descrições e Tags</h3>
+            <p className="text-sm text-gray-400 mb-4">Objetivo: Usar a IA para garantir que seu conteúdo seja encontrado pelo mecanismo de busca do YouTube (e do Google).</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765811385953')">
+          <div class="relative">
+            <img src="https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg" alt="Aula 4: Transformando Conteúdo Longo em Roteiros de Shorts: A Técnica da "Pílula de Conteúdo"" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 4: Transformando Conteúdo Longo em Roteiros de Shorts: A Técnica da "Pílula de Conteúdo"</h3>
+            <p className="text-sm text-gray-400 mb-4">Objetivo: Maximizar o tempo gasto na criação do Vídeo Longo, extraindo dele múltiplos Shorts para direcionar o tráfego.</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765811498952')">
+          <div class="relative">
+            <img src="https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg" alt="Módulo 3: Produção de Vídeo e Áudio 100% IA (Gratuito)" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Módulo 3: Produção de Vídeo e Áudio 100% IA (Gratuito)</h3>
+            <p className="text-sm text-gray-400 mb-4">Este módulo foca na execução prática. Aqui você aprenderá a pegar o roteiro otimizado (Módulo 2) e transformá-lo em um vídeo finalizado, usando as melhores ferramentas de IA gratuitas para voz, imagem e edição.</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765811572485')">
+          <div class="relative">
+            <img src="https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg" alt="Aula 2: Clonagem e Geração de Voz: Text-to-Speech com Som Natural" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 2: Clonagem e Geração de Voz: Text-to-Speech com Som Natural</h3>
+            <p className="text-sm text-gray-400 mb-4">Objetivo: Transformar o roteiro (Módulo 2) em um áudio de voz de altíssima qualidade que não soe robótico, garantindo alta retenção.</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765811658165')">
+          <div class="relative">
+            <img src="https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg" alt="Aula 3: Edição Rápida com IA: Legendas, Cortes e Ritmo" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 3: Edição Rápida com IA: Legendas, Cortes e Ritmo</h3>
+            <p className="text-sm text-gray-400 mb-4">Objetivo: Usar o editor de vídeo gratuito CapCut para juntar o áudio e o visual, e usar seus recursos de IA para acelerar a finalização, especialmente a legendagem.</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765811793799')">
+          <div class="relative">
+            <img src="https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg" alt="Aula 4: Otimizando o Loop dos Shorts: Estratégias de Retenção e CTA" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 4: Otimizando o Loop dos Shorts: Estratégias de Retenção e CTA</h3>
+            <p className="text-sm text-gray-400 mb-4">Objetivo: Dar os toques finais no Short e no Vídeo Longo para garantir que a IA produziu um conteúdo que atende às regras do algoritmo.</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765812406350')">
+          <div class="relative">
+            <img src="https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg" alt="Módulo 4: O Poder dos Shorts: Da Consistência ao Crescimento (Conteúdo Detalhado)" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Módulo 4: O Poder dos Shorts: Da Consistência ao Crescimento (Conteúdo Detalhado)</h3>
+            <p className="text-sm text-gray-400 mb-4">Este módulo é o coração da estratégia de crescimento inicial do seu canal. Os Shorts são a forma mais rápida de atingir a qualificação para o YPP. Aqui, o foco é em volume, algoritmo e como usar os Shorts para alimentar a parte rentável do seu canal: os Vídeos Longos.</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765812463631')">
+          <div class="relative">
+            <img src="https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg" alt="Aula 2: Estratégia de Volume: Por Que Postar Shorts Diariamente" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 2: Estratégia de Volume: Por Que Postar Shorts Diariamente</h3>
+            <p className="text-sm text-gray-400 mb-4">Objetivo: Necessidade de alta frequência inicial e como a IA torna isso viável.</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765812793378')">
+          <div class="relative">
+            <img src="https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg" alt="Aula 3: A Ponte para o Vídeo Longo: Funil de Tráfego" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 3: A Ponte para o Vídeo Longo: Funil de Tráfego</h3>
+            <p className="text-sm text-gray-400 mb-4">Técnica de usar o Short como "isca" para direcionar o público para o seu conteúdo principal, que é o que paga as contas.</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765812830522')">
+          <div class="relative">
+            <img src="https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg" alt="Aula 4: Análise Simples no YouTube Studio: Quais Métricas de Shorts Realmente Importam" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 4: Análise Simples no YouTube Studio: Quais Métricas de Shorts Realmente Importam</h3>
+            <p className="text-sm text-gray-400 mb-4">Focar nas 3 métricas do YouTube Studio que realmente importam para o sucesso dos Shorts e para a estratégia de crescimento.</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765812877639')">
+          <div class="relative">
+            <img src="https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg" alt="Módulo 5: Cronograma e Estratégia Mestre para o YouTube" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Módulo 5: Cronograma e Estratégia Mestre para o YouTube</h3>
+            <p className="text-sm text-gray-400 mb-4">Este módulo final une todas as peças do quebra-cabeça, transformando a alta capacidade de produção da IA em um cronograma de postagem estratégico e rentável. O objetivo é estabelecer uma rotina de conteúdo que maximize tanto o crescimento rápido (Shorts) quanto a receita estável (Vídeos Longos).</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765813311169')">
+          <div class="relative">
+            <img src="https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg" alt="Aula 2: Plano de Ataque (30 Dias): O Cronograma Ideal de Postagem" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 2: Plano de Ataque (30 Dias): O Cronograma Ideal de Postagem</h3>
+            <p className="text-sm text-gray-400 mb-4">Cronograma de postagem prático e sustentável, totalmente baseado na capacidade de produção da IA.</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765813622789')">
+          <div class="relative">
+            <img src="https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg" alt="Aula 3: Estratégia do Conteúdo "Pilar": A Fonte Principal de Autoridade e AdSense" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 3: Estratégia do Conteúdo "Pilar": A Fonte Principal de Autoridade e AdSense</h3>
+            <p className="text-sm text-gray-400 mb-4">Mudar o foco para a produção de conteúdo longo, garantindo que o tempo gasto traga o maior retorno financeiro.</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="module-card bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all hover:scale-105 cursor-pointer" onclick="openModule('1765813717638')">
+          <div class="relative">
+            <img src="https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg" alt="Aula 4: Checklist de Lançamento (Vídeo Longo)" class="w-full h-48 object-cover">
+            
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold mb-2 text-white">Aula 4: Checklist de Lançamento (Vídeo Longo)</h3>
+            <p className="text-sm text-gray-400 mb-4">Objetivo: Finalizar o processo de produção, garantindo que o Vídeo Longo esteja 100% otimizado no momento da publicação.</p>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                Texto
+              </span>
+              <button className="px-4 py-2 rounded font-semibold text-sm text-white" style="background-color: #221f1f;" >
+                Ler
+              </button>
+            </div>
+          </div>
+        </div>
+      
+                   </div>
+        </main>
+    </div>
+
+    <div id="moduleModal" class="hidden fixed inset-0 bg-black bg-opacity-80 modal flex items-center justify-center p-4 z-50">
+        <div class="bg-gray-900 rounded-lg max-w-4xl w-full max-h-90vh overflow-y-auto">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 id="modalTitle" class="text-2xl font-bold" style="color: var(--text-color);"></h2>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-white text-2xl">×</button>
+                </div>
+                
+                <div id="modalContent"></div>
+                
+                <div id="modalDescription" class="border-t border-gray-700 pt-4 mt-6">
+                    <p class="text-gray-400"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const config = {"name":"Área de Membros Nicoli","description":"Acesse todo o conteúdo exclusivo do seu curso","logo":"https://i.ibb.co/cSHLqwgF/Image-202512151308.jpg","banner":"https://i.ibb.co/cSHLqwgF/Image-202512151308.jpg","primaryColor":"#e50914","secondaryColor":"#221f1f","backgroundColor":"#000000","textColor":"#ffffff","modules":[{"id":"1765810095052","title":"Módulo 1: Fundamentos de IA para Geração de Renda no YouTube","description":"","thumbnail":"https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg","type":"text","content":{"textContent":"Aula 1: O Novo Paradigma: Como a IA Generativa Transforma o YouTube\nBem-vindo ao Novo Jogo de Criação de Conteúdo.\n\nSe você está entrando no YouTube agora, saiba que o cenário mudou radicalmente nos últimos dois anos. A barreira para criar conteúdo de alta qualidade caiu. E a ferramenta responsável por essa revolução é a Inteligência Artificial Generativa.\n\n1.1. A Era da Eficiência e Escalabilidade\nO que é IA Generativa?\n\nDiferente das IAs tradicionais que apenas analisam dados (como o Google Analytics), a IA Generativa cria. Ela produz texto, imagens, vozes e, em breve, vídeos de forma autônoma, baseada em comandos simples (os prompts) que você fornece.\n\nPor que isso é vital para o YouTube:\n\nEliminação do Atrito: A IA remove as tarefas mais demoradas: escrever um roteiro do zero, procurar a pessoa ideal para narrar e passar horas na edição de legendas.\n\nEscalabilidade Ilimitada: O criador de conteúdo tradicional muitas vezes está limitado a 1 ou 2 vídeos longos por semana devido ao tempo de produção. Usando as ferramentas gratuitas que ensinaremos, você tem a capacidade de produzir 5 a 7 Shorts e 1 Vídeo Longo por semana, mantendo a qualidade.\n\nMaior Potencial de Monetização: Mais conteúdo de qualidade = Mais visualizações = Mais potencial de AdSense. A IA Generativa é, essencialmente, a sua equipe de produção virtual e gratuita.\n\nA Sua Nova Função: Arquiteto de Conteúdo\n\nSeu papel não é mais o de um operador de câmera ou editor. Sua principal habilidade agora é a Curadoria e a Comunicação com a Máquina (Prompt Engineering).\n\nVocê decide o que criar (a ideia).\n\nVocê comanda a IA como criar (o prompt).\n\nVocê revisa e adiciona o toque humano (o valor agregado).\n\n1.2. Vantagens Competitivas com a IA\nAo seguir este método, você ganhará vantagens sobre 90% dos criadores que ainda dependem de métodos manuais:\n\nVelocidade: Teste 10 nichos diferentes em 1 mês, em vez de levar 1 ano. Encontre rapidamente o que funciona para o algoritmo.\n\nCusto Zero: A chave é usar IAs gratuitas e freemium (com planos básicos muito generosos). Você inicia seu negócio no YouTube com zero investimento em equipe ou software caro.\n\nSuperando o Bloqueio Criativo: A IA pode funcionar como seu co-piloto criativo. Basta perguntar: \"Gere 50 títulos de Shorts sobre [seu nicho] que usem o gatilho da escassez.\" O problema de \"o que postar hoje?\" desaparece."},"order":0,"isLocked":false},{"id":"1765810145872","title":"Aula 2: Mentalidade e Monetização","description":"Entendendo o Programa de Parcerias do YouTube (YPP) e o Google AdSense","thumbnail":"https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg","type":"text","content":{"textContent":"Objetivo: Você precisa entender exatamente como o dinheiro se move no YouTube para priorizar os tipos de vídeo certos no momento certo.\n\n2.1. O Coração do Negócio: Google AdSense\nO Google AdSense é a plataforma que permite ao Google vender espaços publicitários nos seus vídeos. O criador (você) recebe uma porcentagem da receita gerada por esses anúncios.\n\nCPM (Custo por Mil): A Métrica Essencial\n\nO que é: CPM é o valor que o anunciante paga por 1.000 visualizações do seu anúncio. O YouTube paga ao criador uma porcentagem desse valor (o chamado RPM - Receita por Mil Visualizações).\n\nVariação: O CPM varia drasticamente. Nichos como Finanças, Tecnologia e Saúde tendem a ter um CPM alto (mais dinheiro), enquanto nichos como entretenimento e vlogs têm um CPM mais baixo.\n\nConclusão: É por isso que recomendamos que você comece pensando em nichos com potencial de alto CPM, mesmo que o conteúdo seja 100% gerado por IA.\n\n2.2. A Diferença Crucial: Shorts vs. Vídeos Longos\nAqui está a distinção mais importante que afeta sua estratégia de cronograma:\n\nCaracterística:\n-YouTube Shorts (Até 60 Segundos)\n-Vídeos Longos (8 a 10 Minutos)\n\nMonetização Principal:\n-Fundo de Shorts (Compartilhamento de Receita)\n-Google AdSense (Anúncios no Meio do Vídeo)\n\nCPM:\nBaixo -Prioriza a visibilidade em vez da receita direta.\nAlto -Principal fonte de receita AdSense.\n\nObjetivo Estratégico: \nAquisição de Inscritos em Massa e tráfego rápido.,\"Geração de Receita Estável, Autoridade e Engajamento Profundo.\"\n\nRequisito para YPP (monetizar):\n- 10 Milhões de visualizações em 90 dias.\n-4.000 horas de exibição pública em 12 meses.\n\n\nO Plano do Metálica:\n\nUsaremos os Shorts (produzidos rapidamente com IA) como um ímã de inscritos e um funil de tráfego. O volume de postagens diárias de Shorts com IA nos fará bater os 1.000 inscritos e os 10M de visualizações muito mais rápido do que o método tradicional. Uma vez qualificados para o YPP, o foco se move para o Vídeo Longo (também feito com IA), que é onde a receita real do AdSense está.\n\n2.3. Requisitos de Qualificação para o YPP\nPara começar a ganhar dinheiro no YouTube, você precisa atender a um dos dois requisitos (além das 1.000 inscrições):\n\nCaminho Clássico: 4.000 horas de exibição em vídeos longos.\n\nNosso Caminho: 10.000.000 de visualizações de Shorts nos últimos 90 dias.\n\nÉ por isso que, na fase inicial, a prioridade 1 será a produção massiva de Shorts com IA"},"order":1,"isLocked":false},{"id":"1765810345483","title":"Aula 3: Ética e Diretrizes do YouTube para Conteúdo Criado por IA","description":"Ética e Diretrizes do YouTube para Conteúdo Criado por IA","thumbnail":"https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg","type":"text","content":{"textContent":"Atenção: Seu sucesso só será sustentável se o seu canal estiver em conformidade com as regras do YouTube. Um canal desmonetizado ou removido é tempo perdido.\n\n3.1. A Posição do YouTube sobre IA\nO YouTube não proíbe o uso de IA. Pelo contrário, ele está abraçando a tecnologia.\n\nA Regra Principal é a Transparência e o Não-Engano:\n\nDivulgação: O YouTube exige que você rotule claramente o conteúdo que foi alterado digitalmente e que pareça realista (pessoas reais falando, eventos que nunca aconteceram, etc.). Se o seu conteúdo for claramente uma animação ou narração de IA, o rótulo é menos crítico, mas a honestidade sempre protege seu canal.\n\nEvite Má Representação: Não use a IA para gerar deepfakes de figuras públicas, nem para criar notícias falsas ou enganosas.\n\n3.2. As Regras de Ouro para Canais de IA (O \"Valor Agregado\")\nEste é o ponto onde muitos canais de IA falham. Eles são punidos pela política de Conteúdo Repetitivo e Reutilizado.\n\nComo Garantir Seu Valor Agregado:\n\nO YouTube pune quem apenas:\n\nPega um texto pronto (ex: da Wikipédia).\n\nJoga em um Text-to-Speech.\n\nColoca imagens de arquivo aleatórias.\n\nSeu Diferencial (O que a IA não faz sozinha):\n\nCuradoria Única: Sua IA pode escrever 10 roteiros, mas o seu valor está em selecionar o melhor, adaptá-lo ao seu estilo e decidir a abordagem visual.\n\nEdição e Estrutura: O roteiro da IA pode ser bom, mas a forma como você usa o CapCut (com legendas dinâmicas, cortes rápidos, e música de fundo) é o seu toque humano.\n\nContexto e Opinião (Se Aplicável): Mesmo que a voz seja de IA, o insight final, a conclusão ou o call to action específico para seu nicho é o seu valor.\n\nResumo: Não use a IA para automatizar a preguiça. Use a IA para automatizar a produção de alta qualidade.\n\n3.3. Direitos Autorais e Música\nMúsica: Use exclusivamente a YouTube Audio Library (gratuita dentro do YouTube Studio). Isso garante que você nunca será processado por direitos autorais, que é um risco enorme para novos criadores.\n\nImagens/Vídeos: As imagens e vídeos gerados pelas IAs que recomendamos (Módulo 3) geralmente têm licença comercial para uso. Evite o download de imagens aleatórias do Google."},"order":2,"isLocked":false},{"id":"1765810411940","title":"Aula 4: Introdução às Categorias de IAs que Serão Usadas","description":"Introdução às Categorias de IAs que Serão Usadas","thumbnail":"https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg","type":"text","content":{"textContent":"Para que você se familiarize com nosso fluxo de trabalho, vamos organizar as ferramentas gratuitas que usaremos em categorias lógicas.\n\nO processo de criação de um vídeo com IA é dividido em 3 etapas principais: Roteiro (Texto), Voz e Visual (Vídeo/Imagem).\n\n4.1. Categoria 1: IAs de Texto (A Espinha Dorsal)\nFunção: Criam o esqueleto do seu conteúdo.\n\nO que usaremos: IAs como Google Gemini e ChatGPT 3.5.\n\nExemplos de Uso:\n\nGerar o roteiro de um Short de 45 segundos, focado em uma \"dor\" específica do seu público.\n\nCriar 10 títulos e 5 descrições otimizadas para o algoritmo.\n\nFazer um brainstorming de subtópicos para seu vídeo longo de 8-10 minutos.\n\n4.2. Categoria 2: IAs de Voz (A Narrativa)\nFunção: Transformam o roteiro em áudio profissional e envolvente.\n\nO que usaremos: ElevenLabs (plano gratuito) ou outras ferramentas de Text-to-Speech de alta fidelidade.\n\nFoco: A qualidade da narração é crucial para a retenção. O áudio deve ser cristalino. A IA fará a maior parte do trabalho, mas você deve escolher a voz que melhor se adapta ao seu nicho (mais séria, mais energética, etc.).\n\n4.3. Categoria 3: IAs de Imagem e Vídeo (A Estética)\nFunção: Criam o impacto visual.\n\nO que usaremos: Bing Image Creator (para thumbnails e ilustrações), CapCut (para edição rápida e legendagem automática).\n\nFoco:\n\nShorts: A edição do CapCut é rápida e otimiza o ritmo para a retenção.\n\nVídeos Longos: A qualidade da thumbnail (capa do vídeo) gerada por IA é o fator principal para o clique (CTR)."},"order":3,"isLocked":false},{"id":"1765810697856","title":"Módulo 2: Arsenal de IAs Gratuitas para Conteúdo de Texto e Roteiro ","description":"Este é o módulo onde você aprenderá a usar as IAs de linguagem para criar a base do seu conteúdo: o roteiro otimizado e as ideias que o YouTube adora. O roteiro é o ponto de partida de tudo.","thumbnail":"https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg","type":"text","content":{"textContent":"Aula 1: Geração de Ideias Infinitas: Usando Google Gemini e ChatGPT para Brainstorming\nObjetivo: Eliminar o bloqueio criativo e gerar listas de tópicos com potencial de viralização no seu nicho.\n\n1.1. O Processo de Brainstorming com IA\nO segredo para um canal de sucesso é a consistência. A IA garante que você sempre terá o que postar.\n\nPasso 1: Definindo o Nicho e o Formato Antes de perguntar à IA, você deve definir:\n\nO Nicho: Ex: Finanças Pessoais, Curiosidades Científicas, História de Jogos, etc.\n\nO Formato: Shorts (foco em curiosidade e \"gancho\") ou Vídeos Longos (foco em \"como fazer\" e profundidade).\n\nPasso 2: Usando o Google Gemini (A Vantagem do Google) Usar o Gemini (ou a ferramenta de IA do Google de sua preferência) é estratégico, pois ele tem uma integração nativa e dados mais atualizados do ecossistema Google (tendências de busca).\n\nPrompt Exemplo (para Shorts): \"Atue como um especialista em YouTube Shorts de [Seu Nicho]. Gere 20 títulos de Shorts que sejam clickbait positivo, focando em um 'gancho' nos 3 primeiros segundos. Eu quero que cada título resolva um problema ou revele uma curiosidade.\"\n\nExemplo de Nicho: Finanças: \"O Segredo de 1 Minuto para R$ 500 Extra na Semana.\"\n\nPrompt Exemplo (para Vídeos Longos): \"Quero criar um vídeo de 10 minutos sobre [Tópico Específico, Ex: Como Usar o ChatGPT para SEO]. Liste 5 subtópicos essenciais que devem ser abordados e gere uma conclusão forte, focada em uma chamada para ação.\"\n\nPasso 3: A Técnica da Expansão e Refinamento \nPegue a melhor ideia gerada e use-a para refinar a busca:\n\nSe a IA sugeriu: \"3 Hacks de IA que Dobram sua Produtividade\", pergunte: \"Agora, me dê detalhes de cada um desses hacks, focando em exemplos práticos e gratuitos.\"\n\n1.2. Otimizando para o Algoritmo (Shorts Virais)\nO YouTube Shorts prioriza a Taxa de Retenção. A IA deve ajudar a criar roteiros que sejam concisos e diretos.\n\nDica: Sempre peça à IA para iniciar o roteiro com um \"Gancho de 3 Segundos\".\n\nExemplo de instrução ao Gemini/ChatGPT: \"Comece o roteiro com uma frase de alto impacto que faça o espectador parar de rolar o feed.\""},"order":4,"isLocked":false},{"id":"1765810905091","title":"Aula 2: O Segredo do Prompt Perfeito para Roteiros","description":"Objetivo: Ensinar a arte de comandar a IA para gerar um roteiro estruturado, envolvente e pronto para a narração.","thumbnail":"https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg","type":"text","content":{"textContent":"2.1. Anatomia de um Roteiro de Sucesso\n\nUm roteiro, seja para Short ou Vídeo Longo, deve ter uma estrutura clara que maximize a retenção e o engajamento.\n\n-------------------------------\nGancho:\n(Shorts: 0-5s / Longos: 0-30s)\n\nPrende a atenção. Deve ser impactante e prometer o valor do vídeo.\n\nO que a IA Deve Criar:\nFrase curta, curiosa ou polêmica \n(para prender e gerar curiosidade no gancho).\n\n-------------------------------\nConteúdo Principal:\n\nEntrega a informação prometida. Deve ser conciso e fácil de seguir.\n\nO que a IA Deve Criar:\nLista de tópicos, passo a passo, ou narrativa de história.\n\n-------------------------------\nChamada para Ação (CTA):\n\nDireciona o espectador (engajamento ou próximo vídeo).\n\nO que a IA Deve Criar:\nPedido para curtir/comentar (Shorts) ou para assistir a outro vídeo/se inscrever (Longos).\n\n--------------------------------\n\n2.2. A Fórmula Mestra do Prompt (T-F-E)\nPara obter resultados de alta qualidade da IA, use esta estrutura de prompt:\n\nT: Tarefa (O que fazer): Deixe claro o formato (roteiro de Short/Vídeo Longo) e o tempo.\n\nEx: \"Gere um roteiro para um YouTube Short de 50 segundos.\"\n\nF: Função (Quem você é): Atribua um \"persona\" à IA. Isso melhora o tom e a qualidade da escrita.\n\nEx: \"Atue como um roteirista de TV de alta energia.\"\n\nE: Estrutura (Como estruturar): Defina as regras de conteúdo e formato.\n\nEx: \"O roteiro deve ter seis parágrafos, começar com um gancho chocante e a última frase deve ser uma pergunta para o público.\"\n\nPrompt Completo Exemplo (Shorts):\n\n\"Gere um roteiro de YouTube Short de 50 segundos. Atue como um especialista em produtividade focado em ferramentas gratuitas. O tema é 'Como usar a IA do Google para parar de perder tempo no trabalho'. O roteiro deve ter 7 frases curtas e diretas, ser escrito em tom motivacional e a primeira frase deve ser um gancho de 3 segundos que chame a atenção de quem está procrastinando. Finalize com uma CTA: 'Siga para mais produtividade zero custo!'\"\n\n2.3. Roteiro de Short \"Isca\" (Prática)\nO Short \"Isca\" é o Short que faz uma promessa e direciona o espectador para o vídeo longo (onde está o dinheiro).\n\nInstrução à IA: Peça ao Gemini para gerar um roteiro de Short que resuma o seu vídeo longo principal e termine com a frase: \"O passo a passo completo está no link do primeiro comentário. Vai lá e confira!\""},"order":5,"isLocked":false},{"id":"1765811327255","title":"Aula 3: Usando IAs para SEO do YouTube: Otimizando Títulos, Descrições e Tags","description":"Objetivo: Usar a IA para garantir que seu conteúdo seja encontrado pelo mecanismo de busca do YouTube (e do Google).","thumbnail":"https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg","type":"text","content":{"textContent":"3.1. Títulos de Alto CTR (Click-Through Rate)\nO Título e a Thumbnail (capa) são 90% do sucesso inicial do seu vídeo.\n\nA Regra da Palavra-Chave: O título deve sempre conter a palavra-chave principal que a IA identificou (ex: \"ferramentas IA grátis\").\n\nA Regra da Emoção: Peça à IA para adicionar gatilhos emocionais (medo, ganância, curiosidade) ao título.\n\nPrompt Exemplo: \"Pegue este título: 'Ferramentas de IA para ganhar dinheiro'. Gere 5 variações que incluam a palavra-chave, mas que adicionem urgência ou curiosidade (Ex: 'Você ainda não está usando...').\"\n\n3.2. Descrições Otimizadas\nA descrição do YouTube não é apenas para links. Ela é um poderoso texto que o algoritmo lê para entender o seu conteúdo.\n\nA Regra do Parágrafo Inicial: Os 3 primeiros parágrafos da descrição são os mais importantes. Peça à IA para escrever um resumo de 150 palavras que use a palavra-chave 3 a 5 vezes de forma natural.\n\nO Índice (Vídeos Longos): Use a IA para gerar os Timestamps (marcadores de tempo) do seu vídeo (ex: 0:00 Introdução | 1:30 Ferramenta X). Isso ajuda o Google a indexar seu vídeo, permitindo que ele apareça diretamente nas buscas do Google.\n\n3.3. O Poder das Tags (Palavras-Chave de Cauda Longa)\nTags são palavras e frases que ajudam o YouTube a categorizar seu vídeo.\n\nO que usar: Use ferramentas gratuitas como o Keyword Tool ou o YouTube Studio (Ferramenta de Pesquisa) para encontrar tags que as pessoas estão procurando, mas que não são ultra-competitivas (cauda longa).\n\nInstrução à IA: \"Gere 10 tags de cauda longa (com 3 a 5 palavras) relacionadas ao tópico 'Google Gemini e Shorts'. Priorize as frases que contenham o termo 'grátis' ou 'rápido'.\""},"order":6,"isLocked":false},{"id":"1765811385953","title":"Aula 4: Transformando Conteúdo Longo em Roteiros de Shorts: A Técnica da \"Pílula de Conteúdo\"","description":"Objetivo: Maximizar o tempo gasto na criação do Vídeo Longo, extraindo dele múltiplos Shorts para direcionar o tráfego.","thumbnail":"https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg","type":"text","content":{"textContent":"4.1. O Princípio da Reutilização Inteligente\nVocê gasta 5 horas para criar um vídeo de 10 minutos. Seria um desperdício se esse vídeo gerasse apenas uma postagem. A técnica da \"Pílula de Conteúdo\" consiste em quebrar o vídeo longo em 3 a 5 Shorts de alto valor.\n\nEtapas:\n\nIdentificar Pílulas: Assista ou leia o roteiro do seu vídeo longo de 10 minutos. Identifique os momentos de \"Ahá!\" — a dica mais valiosa, o fato mais surpreendente ou a conclusão mais impactante.\n\nExtrair e Isolar: Cada \"momento Ahá!\" se torna o Conteúdo Principal de um Short de 60 segundos.\n\n4.2. O Prompt de Extração\nVocê usará a IA para reescrever o texto longo no formato dinâmico e rápido de um Short.\n\nPrompt Exemplo:\n\n\"Aqui está um trecho de um roteiro de vídeo longo: [COLE O PARÁGRAFO DE 200 PALAVRAS AQUI]. Transforme este texto em um roteiro de Short de 55 segundos. O objetivo é isolar a dica sobre [TÓPICO ESPECÍFICO] e criar um Gancho no início, prometendo um resultado. O tom deve ser urgente e a CTA final deve ser: 'Comente 'IA' para eu te mandar o vídeo completo!'\"\n\n4.3. O Fluxo de Trabalho (Para o Módulo 5)\nEste módulo estabelece a base para o seu cronograma:\n\nSemana 1: Produzir o roteiro do Vídeo Longo (8-10 min).\n\nSemana 2: Usar a IA para extrair 3 a 5 Shorts \"Pílula\" desse roteiro.\n\nResultado: Você terá conteúdo para uma semana inteira de postagens (1 vídeo longo + 5 Shorts) com o esforço de apenas um roteiro base."},"order":7,"isLocked":false},{"id":"1765811498952","title":"Módulo 3: Produção de Vídeo e Áudio 100% IA (Gratuito)","description":"Este módulo foca na execução prática. Aqui você aprenderá a pegar o roteiro otimizado (Módulo 2) e transformá-lo em um vídeo finalizado, usando as melhores ferramentas de IA gratuitas para voz, imagem e edição.","thumbnail":"https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg","type":"text","content":{"textContent":"Aula 1: IAs para Imagem e Vídeo: Criando o Visual de Alto Impacto\nObjetivo: Usar IAs generativas de imagem para criar thumbnails (capas) que forçam o clique e gerar recursos visuais para o seu Short/Vídeo Longo.\n\n1.1. O Poder da Thumbnail (A Capa do Vídeo)\nA thumbnail é o fator número um que faz o espectador clicar. Em um canal de IA, sua thumbnail deve ser:\n\nClara: Transmitir a mensagem do vídeo instantaneamente.\n\nEmocional: Usar expressões faciais ou elementos que provoquem curiosidade ou choque.\n\nDe Alta Qualidade: Aparência profissional, mesmo sendo gerada gratuitamente.\n\nFerramenta Principal: Bing Image Creator (DALL-E 3 Gratuito) Esta ferramenta oferece acesso a um dos modelos mais avançados, o DALL-E 3, gratuitamente através do Bing.\n\nPrompt de Thumbnail Estratégica: Você precisa de IAs que gerem imagens com espaço vazio para adicionar o texto do seu título (ex: um fundo simples ou uma figura de um lado).\n\nPrompt Exemplo: \"Gere uma imagem hiper-realista, com estilo cinematográfico, de uma pessoa segurando uma moeda de ouro digital brilhante. Deixe o lado esquerdo da imagem escuro e vazio para que o texto possa ser adicionado. Cores vibrantes, foco no elemento.\"\n\nRefinando o Estilo: Peça à IA para manter a consistência visual. Se o seu canal é futurista, use termos como \"Sci-Fi\", \"Neon\" ou \"Cyberpunk\" nos prompts.\n\n1.2. Recursos Visuais para o Vídeo (O Estoque Sintético)\nSe você não está na tela, seu vídeo precisa de recursos visuais que acompanhem a narração.\n\nEvitando Imagens de Arquivo Chato: Em vez de usar imagens de arquivo genéricas, use a IA para criar ilustrações únicas que combinam perfeitamente com a narração da IA.\n\nExemplo: Se a narração diz: \"O mercado financeiro reagiu com medo\", peça à IA para gerar: \"Uma figura humanóide abstrata com expressões de pânico, em um fundo de gráficos vermelhos e caindo.\"\n\nConsistência de Resolução: Sempre peça à IA imagens em alta resolução para que fiquem bem em tela cheia no YouTube."},"order":8,"isLocked":false},{"id":"1765811572485","title":"Aula 2: Clonagem e Geração de Voz: Text-to-Speech com Som Natural","description":"Objetivo: Transformar o roteiro (Módulo 2) em um áudio de voz de altíssima qualidade que não soe robótico, garantindo alta retenção.","thumbnail":"https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg","type":"text","content":{"textContent":"2.1. O Fator da Qualidade da Voz (Retenção Auditiva)\nUm áudio ruim é o fator que mais faz um espectador abandonar um vídeo. A IA atual permite vozes que são indistinguíveis de narradores profissionais.\n\nFerramenta Principal: ElevenLabs (Plano Gratuito) ElevenLabs é a referência em qualidade. O plano gratuito permite testar a qualidade e gerar um bom volume de palavras por mês, o suficiente para iniciar o seu canal.\n\nO Processo de Geração:\n\nCopie o roteiro (Shorts ou Vídeo Longo) do seu documento.\n\nCole no campo de texto do ElevenLabs.\n\nEscolha Estratégica da Voz: Selecione uma voz que combine com o seu nicho (ex: voz grave e confiável para Finanças; voz jovem e energética para Entretenimento).\n\nAjuste de Emoção: Use os recursos de ajuste de estilo ou emoção (se disponíveis na versão gratuita) para garantir que a IA não soe monótona. Peça à IA para dar mais ênfase a certas palavras-chave.\n\n2.2. O Segredo do Pacing (Ritmo) e Pausas\nO erro comum é gerar o áudio todo de uma vez. Para alta retenção, o ritmo precisa ser quebrado.\n\nGere em Partes: Gere o áudio em blocos menores (ex: 30 segundos por vez). Isso permite que você insira pausas naturais e mude os recursos visuais na edição (Módulo 3) exatamente onde há uma quebra no áudio.\n\nEnfatizando o Gancho: Gere a frase do Gancho de forma isolada, pedindo à IA para usar um tom mais dramático ou urgente.\n\n2.3. Legalidade e Direitos de Uso\nUso Comercial: Verifique sempre os termos de serviço da IA. As ferramentas de ponta como ElevenLabs geralmente permitem o uso comercial no plano gratuito/freemium, desde que você dê o crédito quando necessário, ou pague por um plano quando o volume crescer. Sempre confirme."},"order":9,"isLocked":false},{"id":"1765811658165","title":"Aula 3: Edição Rápida com IA: Legendas, Cortes e Ritmo","description":"Objetivo: Usar o editor de vídeo gratuito CapCut para juntar o áudio e o visual, e usar seus recursos de IA para acelerar a finalização, especialmente a legendagem.","thumbnail":"https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg","type":"text","content":{"textContent":"3.1. Por Que Usar o CapCut?\nCapCut (na versão desktop ou mobile) é o editor de escolha para Shorts e conteúdo rápido por dois motivos:\n\nÉ 100% Gratuito.\n\nExcelentes Recursos de IA: Seus recursos de legendagem e tracking são superiores à maioria dos editores pagos.\n\nO Processo de Montagem do Short:\n\nImportação: Traga o áudio gerado (Módulo 2) e todos os recursos visuais (Módulo 1) para o CapCut.\n\nSincronização: Coloque o áudio na linha do tempo. Adicione os recursos visuais para que eles mudem a cada 3-5 segundos, acompanhando o ritmo da narração.\n\nMúsica de Fundo: Use uma trilha sonora de fundo do YouTube Audio Library (Módulo 4) e abaixe o volume para que a narração da IA seja sempre a prioridade.\n\n3.2. A Magia da Legenda Automática (IA do CapCut)\nLegendas são obrigatórias nos Shorts. O público no celular, muitas vezes, assiste sem áudio.\n\nUso: Dentro do CapCut, clique na função de Legendas Automáticas. O sistema de IA transcreverá sua narração perfeitamente.\n\nEstilo de Alto Impacto: Personalize o estilo da legenda. Use a cor amarela ou vermelha para destacar a palavra-chave que está sendo dita no momento. Isso guia o olho do espectador e aumenta a retenção.\n\n3.3. Otimizando o Ritmo e os Cortes\nPara um Short (60 segundos):\n\nCorte Rápido: Garanta que não haja nenhum espaço vazio na linha do tempo. O público de Shorts exige ritmo constante.\n\nZoom e Movimento: Use os efeitos de zoom in/out do CapCut para dar um senso de movimento à imagem estática, mantendo o espectador engajado. Faça um zoom rápido no ponto mais importante da narração."},"order":10,"isLocked":false},{"id":"1765811793799","title":"Aula 4: Otimizando o Loop dos Shorts: Estratégias de Retenção e CTA","description":"Objetivo: Dar os toques finais no Short e no Vídeo Longo para garantir que a IA produziu um conteúdo que atende às regras do algoritmo.","thumbnail":"https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg","type":"text","content":{"textContent":"4.1. O Segredo do Loop Infinito nos Shorts\nO algoritmo de Shorts adora vídeos que são assistidos mais de uma vez (Taxa de Visualização Múltipla).\n\nCriação do Loop: O final do Short deve se conectar diretamente ao seu Gancho (os primeiros 3 segundos).\n\nTécnica: Peça à IA (Módulo 2) para fazer a última frase terminar com o mesmo tom da primeira, de modo que o espectador nem perceba que o vídeo recomeçou.\n\n4.2. Chamadas para Ação (CTAs) Estratégicas\nSua CTA deve ser direta e ter um propósito claro.\n\n\nConteúdo\t----\n\nShort:\nCTA da IA (Instrução)\t--\n\n\"Deixe seu comentário sobre sua ferramenta de IA favorita.\"\n\nFinalidade:\nAumentar o engajamento (comentários) para o algoritmo de Shorts.\n\n------------\n\nVídeo Longo:\nCTA da IA (Instrução)\t--\n\n\"Se você gostou deste vídeo, assista agora à nossa análise completa da Ferramenta X [link na tela].\"\n\nFinalidade:\nDirecionar para outro vídeo (aumenta o tempo de exibição do canal).\n\n------------\n\nShort (Isca)\nCTA da IA (Instrução)\t--\n\n\"O tutorial completo de 10 minutos está fixado no primeiro comentário!\"\n\nFinalidade:\nDirecionar tráfego para o vídeo longo (onde está o dinheiro).\n\n------------\n\n\n4.3. Checklist de Publicação (Preparação para o Módulo 5)\nAntes de exportar o vídeo finalizado, verifique:\n\n[ ] O áudio da narração da IA está claro e com volume mais alto que a música de fundo.\n\n[ ] O título e a descrição (feitos pela IA) estão prontos para copiar/colar.\n\n[ ] As legendas automáticas do CapCut estão corretas e estilizadas.\n\n[ ] A Thumbnail (capa) gerada pela IA está pronta em alta resolução."},"order":11,"isLocked":false},{"id":"1765812406350","title":"Módulo 4: O Poder dos Shorts: Da Consistência ao Crescimento (Conteúdo Detalhado)","description":"Este módulo é o coração da estratégia de crescimento inicial do seu canal. Os Shorts são a forma mais rápida de atingir a qualificação para o YPP. Aqui, o foco é em volume, algoritmo e como usar os Shorts para alimentar a parte rentável do seu canal: os Vídeos Longos.","thumbnail":"https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg","type":"text","content":{"textContent":"Aula 1: A Lógica do Algoritmo de Shorts\nObjetivo: Desvendar como o algoritmo de Shorts funciona e entender as métricas que ditam se o seu vídeo irá viralizar ou morrer no feed.\n\n1.1. O Algoritmo do \"Feed Infinito\"\nO YouTube Shorts não funciona como o feed de vídeos longos (que dependem de pesquisa ou sugestões). Ele se baseia em uma rolagem infinita (o swipe-away).\n\nAs Duas Métricas Cruciais:\n\nRetenção de Audiência (Audience Retention): O percentual de pessoas que assistem ao seu Short do início ao fim.\n\nO Alvo: Para um Short de 50 segundos, você deve mirar em uma retenção de 100% ou mais (sim, acima de 100%, o que significa que as pessoas assistiram mais de uma vez, criando o Loop que aprendemos no Módulo 3).\n\nO Fator IA: A qualidade da voz (Módulo 3) e o ritmo do roteiro (Módulo 2) são as ferramentas de IA que garantem uma retenção alta.\n\nSwipe-Away (Taxa de Pular o Vídeo): O percentual de pessoas que rolam o feed antes mesmo de você terminar o seu Gancho (os primeiros 3 segundos).\n\nO Alvo: Você quer que essa taxa seja o mais baixa possível.\n\nO Fator IA: Seu Gancho (a primeira frase do roteiro) é a única coisa que impede o swipe-away. Se o Gancho for fraco, a IA terá produzido o Short para nada.\n\n1.2. O Ciclo de Teste Rápido\nO algoritmo testa seu Short em pequenos grupos de usuários. Se as métricas (retenção alta e swipe-away baixo) forem boas, ele o empurra para um grupo maior, e assim por diante.\n\nConclusão: A estratégia de IA e Shorts é, na verdade, uma estratégia de testes de mercado em alta velocidade. Se um Short não funcionar, a IA permite que você crie o próximo em 30 minutos, sem perder tempo."},"order":12,"isLocked":false},{"id":"1765812463631","title":"Aula 2: Estratégia de Volume: Por Que Postar Shorts Diariamente","description":"Objetivo: Necessidade de alta frequência inicial e como a IA torna isso viável.","thumbnail":"https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg","type":"text","content":{"textContent":"2.1. O Motor do Volume\nNa fase de crescimento (antes de bater os 10 milhões de views para o YPP), o volume é mais importante do que a perfeição.\n\nA Lei das Probabilidades: Se você postar 1 Short por dia (7/semana), você tem 7 chances de viralizar. Se você postar 3 por semana, você tem 3 chances. Como a produção é rápida com IA, você pode se dar ao luxo de maximizar essas chances.\n\nAquecendo o Algoritmo: Postar consistentemente (todos os dias, ou em horários fixos) sinaliza ao YouTube que seu canal é uma fonte de conteúdo confiável e ativa.\n\n2.2. A Viabilidade do Diário (Graças à IA)\nA produção diária de conteúdo era impossível para um único criador. Com este método, ela se torna a norma:\n\n------------------------\n\nTarefa:\n\n- Geração de Ideia / Roteiro (45s)\n- Tempo Manual (Estimado) 30 minutos\n- Tempo com IA (Estimado) 5 minutos (Gemini/ChatGPT)\n\n- Gravação de Voz Profissional\n- Tempo Manual (Estimado) 20 minutos\n- Tempo com IA (Estimado) 5 minutos (ElevenLabs)\n\n- Edição e Legendas\t\n- Tempo Manual (Estimado) 60 minutos\t- Tempo com IA (Estimado) 15 minutos (CapCut com legendas automáticas)\n\nTotal por Short\t \nTempo Manual: 1 hora e 50 minutos\t\nTempo com IA: 25 minutos\n\n------------------------\n\nConclusão: Você pode criar 3 Shorts prontos para postar em 1 hora, garantindo a consistência diária."},"order":13,"isLocked":false},{"id":"1765812793378","title":"Aula 3: A Ponte para o Vídeo Longo: Funil de Tráfego","description":"Técnica de usar o Short como \"isca\" para direcionar o público para o seu conteúdo principal, que é o que paga as contas.","thumbnail":"https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg","type":"text","content":{"textContent":"3.1. Shorts como \"Anúncios\" Gratuitos\nLembre-se: Shorts pagam pouco, Vídeos Longos pagam bem. Seu objetivo é pegar a audiência massiva dos Shorts e mover essa audiência para os Vídeos Longos (que duram 8-10 minutos e geram receita maior de AdSense).\n\nA Técnica de \"Micro-Aprendizagem\":\n\nShort (A Promessa): Crie um Short (usando a técnica da Pílula do Módulo 2) que cubra apenas 70% do tópico, ou que gere uma pergunta que necessite de uma resposta mais longa.\n\nEx: O Short mostra 3 ferramentas de IA, mas menciona: \"A Ferramenta 4, que paga o melhor CPM, está no nosso guia de 10 minutos.\"\n\nO Link: O YouTube permite que você anexe um vídeo longo ao seu Short (nos celulares). Você deve usar essa função para o seu Short Isca.\n\nCTA Verbal Otimizada: A narração de IA no Short deve dizer: \"O passo a passo completo e a ferramenta secreta estão no vídeo anexado (ou no link fixado) abaixo!\"\n\n3.2. Estratégia de Conteúdo Conectado\nCertifique-se de que os Shorts que você está postando sejam tematicamente relevantes para os seus vídeos longos.\n\nExemplo: Se o Vídeo Longo é sobre \"O Guia Completo para Ganhar Dinheiro com ChatGPT\", seus Shorts da semana devem ser: \"Hack Secreto do ChatGPT\", \"3 Prompts Que Valem Ouro\", etc."},"order":14,"isLocked":false},{"id":"1765812830522","title":"Aula 4: Análise Simples no YouTube Studio: Quais Métricas de Shorts Realmente Importam","description":"Focar nas 3 métricas do YouTube Studio que realmente importam para o sucesso dos Shorts e para a estratégia de crescimento.","thumbnail":"https://i.ibb.co/gMQMwdGn/Generate-an-image-202512151309.jpg","type":"text","content":{"textContent":"4.1. Fonte de Tráfego: O Feed de Shorts\nNo seu YouTube Studio, ao analisar um Short, veja a seção \"Fontes de Tráfego\".\n\nO Alvo: Quase 100% das visualizações devem vir do Feed de Shorts.\n\nInterpretação: Se o tráfego estiver vindo de \"Página do Canal\" ou \"Pesquisa do YouTube\", significa que você está fazendo um bom SEO, mas que o algoritmo de Shorts não o abraçou totalmente. O sucesso massivo vem do Feed.\n\n4.2. O Gráfico de Retenção (A Curva)\nAbra o gráfico de Retenção de Audiência para seus Shorts:\n\nO Primeiro Ponto: Nos primeiros 3 segundos, veja a queda. Se cair abaixo de 70% (ou mais), seu Gancho é fraco. Use a IA para gerar novos Ganchos mais fortes na próxima vez.\n\nO Ponto Médio: Se houver quedas bruscas no meio do vídeo, significa que a narração da IA é monótona ou que a imagem de fundo ficou estática por muito tempo. Solução: Use mais cortes rápidos no CapCut.\n\n4.3. Taxa de Inscritos (A Meta Final)\nA métrica mais importante do Shorts é quantos Inscritos ele gerou.\n\nO Sucesso do Short: Um Short pode ter 1 milhão de views e gerar 50 inscritos. Outro pode ter 500 mil views e gerar 2.000 inscritos.\n\nInterpretação: O Short que gera mais inscritos é o que melhor se conecta com o público que você quer. A IA deve ser direcionada para criar mais Shorts no formato e tópico desse Short de alto engajamento."},"order":15,"isLocked":false},{"id":"1765812877639","title":"Módulo 5: Cronograma e Estratégia Mestre para o YouTube","description":"Este módulo final une todas as peças do quebra-cabeça, transformando a alta capacidade de produção da IA em um cronograma de postagem estratégico e rentável. O objetivo é estabelecer uma rotina de conteúdo que maximize tanto o crescimento rápido (Shorts) quanto a receita estável (Vídeos Longos).","thumbnail":"https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg","type":"text","content":{"textContent":"1.1. O Princípio da Profundidade vs. Gancho\nNem todas as ideias são iguais. A forma como a IA desenvolve o roteiro depende da finalidade do conteúdo:\n\nFormato:\nShort (Isca)\t\n\nFinalidade:\nGerar Tráfego. Resumir um conceito, fazer uma pergunta, ou dar uma dica rápida.\t\n\nTipo de Ideia Gerada pela IA:\nIdeias com alto potencial de curiosidade e polêmica (ex: \"Você está jogando dinheiro fora...\").\n\n----------------------------\n\nFormato:\nVídeo Longo\t\n\nFinalidade:\nGerar Autoridade e Receita. Entregar valor profundo, um tutorial, ou uma análise completa.\t\n\nTipo de Ideia Gerada pela IA:\nIdeias que requerem passo a passo, exemplos detalhados e contexto (ex: \"O Guia Completo para Usar o Gemini...\").\n\n----------------------------\n\nFormato:\nAmbos (Pilar)\t\n\nFinalidade:\nEstratégia Mestre. O Vídeo Longo é o Pilar, e os Shorts são as Pílulas extraídas dele (Módulo 2).\t\n\n\nTipo de Ideia Gerada pela IA:\nIdeias de Alto Valor Agregado. O tipo de tópico que alguém pesquisaria ativamente no Google/YouTube.\n\n----------------------------\n\n1.2. O Filtro de Decisão\n\nAo gerar ideias com a IA (Módulo 2), use este filtro:\nPergunta: Essa ideia pode ser explicada em menos de 60 segundos, deixando o espectador com gosto de quero mais? \n-> Sim = Short Isca.\n\nPergunta: Essa ideia requer que o espectador sente-se e siga 5 ou mais passos? -> Sim  = Vídeo Longo (Pilar).\n\nPergunta: Essa ideia pode ser desmembrada em 3 a 5 dicas valiosas? \n-> Sim = Vídeo Longo com 3-5 Shorts Pílulas."},"order":16,"isLocked":false},{"id":"1765813311169","title":"Aula 2: Plano de Ataque (30 Dias): O Cronograma Ideal de Postagem","description":"Cronograma de postagem prático e sustentável, totalmente baseado na capacidade de produção da IA.","thumbnail":"https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg","type":"text","content":{"textContent":"2.1. A Estrutura Semanal de Alta Performance\nNosso cronograma otimiza o crescimento e a monetização:\n\nPrioridade Alta (Volume e Crescimento): 4 a 7 Shorts por Semana.\n\nMeta: Bater os 10 milhões de visualizações e 1.000 inscritos o mais rápido possível (fase de qualificação YPP).\n\nProdução IA: Use a técnica da Pílula (Módulo 2) para extrair Shorts do seu Vídeo Longo, e complemente com Shorts virais rápidos.\n\nPrioridade Média (Receita e Autoridade): 1 Vídeo Longo (8-10 Minutos) por Semana.\n\nMeta: Gerar conteúdo de alto CPM e direcionar o tráfego dos Shorts para cá.\n\nProdução IA: Este requer o maior foco no roteiro da IA, imagens e edição do CapCut.\n\n\n2.2. O Modelo de Cronograma (Modelo Padrão)\n\n\nDia: Segunda\nConteúdo Postado\t\n- 1 Short (Isca - teaser do Vídeo Longo)\nFoco Estratégico:\n-Anunciar o Pilar e gerar tráfego para a semana.\n\nDia: Terça\nConteúdo Postado\t\n- 1 Short (Pílula 1 - Dica valiosa)\nFoco Estratégico:\n-Engajamento e crescimento contínuo.\n\nDia: Quarta\nConteúdo Postado\t\n- 1 Short (Pílula 2 - Curiosidade)\nFoco Estratégico:\n-Engajamento e crescimento contínuo\n\nDia: Quinta\nConteúdo Postado\t\n- 1 Vídeo Longo (Pilar de 8-10 Minutos)\nFoco Estratégico:\n-Monetização/AdSense e Autoridade.\n\nDia: Sexta\nConteúdo Postado\t\n- 1 Short (Pílula 3 - Dica final do Vídeo Longo)\nFoco Estratégico:\n-Última Isca para o Vídeo Longo da Quinta.\n\nDia: Sábado\nConteúdo Postado\t\n- 1 Short (Bônus/Tema leve)\nFoco Estratégico:\n-Aumentar o volume de visualizações de Shorts.\n\nDomingo\t\n-Descanso / Preparação de Roteiros IA\t-Reorganização da sua matriz de conteúdo para a IA (Módulo 2).\n\n---------------------------\n\nDica IA: Agende todos os seus Shorts de uma vez no YouTube Studio no começo da semana. Use a IA para gerar todos os títulos, descrições e hashtags de uma só vez (Módulo 2)."},"order":17,"isLocked":false},{"id":"1765813622789","title":"Aula 3: Estratégia do Conteúdo \"Pilar\": A Fonte Principal de Autoridade e AdSense","description":"Mudar o foco para a produção de conteúdo longo, garantindo que o tempo gasto traga o maior retorno financeiro.","thumbnail":"https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg","type":"text","content":{"textContent":"3.1. O Vídeo Longo como Investimento\nEnquanto um Short lhe rende centavos, um Vídeo Longo pode render dólares por mil visualizações (CPM). Cada Vídeo Longo é um ativo digital de longo prazo.\n\nLongevidade: Shorts são voláteis; seu sucesso dura dias. Vídeos Longos podem ser encontrados pela busca do Google e YouTube por anos.\n\nO Roteiro da IA (Qualidade Máxima): Use a IA (Gemini/ChatGPT) para criar o roteiro do Vídeo Longo com a máxima atenção ao detalhe e ao SEO. Não economize tempo nesta etapa.\n\n3.2. Estratégias de Retenção em Vídeos de 8-10 Minutos\nPara maximizar o AdSense, você deve manter o espectador assistindo o máximo de tempo possível.\n\nGatilho de Interrupção (Hook Contínuo): Peça à IA para inserir frases no roteiro que interrompam a entrega de valor, criando expectativa.\n\nEx: \"Mas antes de eu te mostrar o segredo desta ferramenta, você precisa saber o erro que 99% das pessoas cometem, que vou revelar no minuto 6:00.\"\n\nColocação de Anúncios: Uma vez qualificado para o YPP, o YouTube permite que você coloque anúncios em vídeos com mais de 8 minutos. Estrategicamente, a IA pode ajudar a dividir seu roteiro em blocos de 2 minutos, o que facilita a colocação de anúncios no editor."},"order":18,"isLocked":false},{"id":"1765813717638","title":"Aula 4: Checklist de Lançamento (Vídeo Longo)","description":"Objetivo: Finalizar o processo de produção, garantindo que o Vídeo Longo esteja 100% otimizado no momento da publicação.","thumbnail":"https://i.ibb.co/XrD7kJCT/Generate-only-one-202512151314.jpg","type":"text","content":{"textContent":"4.1. \n1 Hora Antes da Publicação (Checklist de Otimização)\nThumbnail Perfeita (IA): A capa gerada pela IA (Módulo 3) está em alta resolução? O texto é legível em miniatura?\n\nTítulo e Descrição SEO (IA): O título principal e o primeiro parágrafo da descrição (Módulo 2) contêm as palavras-chave?\n\nTimestamps: Os marcadores de tempo (0:00, 1:30, etc.) estão na descrição? (Fundamental para o Google indexar o seu vídeo).\n\nCTA nos Shorts: O Short Isca da Segunda-feira e da Sexta-feira está ativo e linkado ao Vídeo Longo? (Prepare a Isca antecipadamente).\n\n4.2. 24 Horas Depois da Publicação (Análise e Ajuste)\nFoco na Retenção: Analise o gráfico de retenção do vídeo longo no YouTube Studio. Onde a audiência está caindo?\n\nAjuste IA: Se a queda for grande, use a IA para criar um texto de Card de Informação ou de Comentário Fixado que aborde o ponto fraco. Ex: \"Muitos estão pulando o minuto 3:00. Preste atenção: essa parte é crucial!\"\n\nFoco no CTR: Qual foi a taxa de cliques (CTR) da sua thumbnail?\n\nAjuste IA: Se o CTR estiver baixo (abaixo de 5%), use o Bing Image Creator/DALL-E (Módulo 3) para gerar 3 novas thumbnails com diferentes estilos e teste-as nas próximas 48 horas (o YouTube permite trocar a thumbnail a qualquer momento)."},"order":19,"isLocked":false}],"loginConfig":{"title":"Acesse sua área de membros","subtitle":"Faça login para acessar todo o conteúdo exclusivo","backgroundImage":"https://i.ibb.co/cSHLqwgF/Image-202512151308.jpg"}};
+        const modules = config.modules;
+        
+        function login(event) {
+            event.preventDefault();
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('membersArea').classList.remove('hidden');
+            
+            setTimeout(() => {
+                document.getElementById('membersArea').classList.add('fade-in');
+            }, 100);
+        }
+
+        function logout() {
+            if (confirm('Tem certeza que deseja sair?')) {
+                document.getElementById('membersArea').classList.add('hidden');
+                document.getElementById('loginPage').classList.remove('hidden');
+                closeModal();
+            }
+        }
+
+        function openModule(moduleId) {
+            const module = modules.find(m => m.id === moduleId);
+            if (!module || module.isLocked) return;
+            
+            const modal = document.getElementById('moduleModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+            const description = document.getElementById('modalDescription');
+            
+            title.textContent = module.title;
+            description.querySelector('p').textContent = module.description;
+            
+            content.innerHTML = '';
+            
+            if (module.type === 'video' && module.content.videoUrl) {
+                content.innerHTML = `
+                    <div class="aspect-video mb-6">
+                        <iframe src="${module.content.videoUrl}" 
+                                class="w-full h-full rounded-lg" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                `;
+            } else if (module.type === 'text' && module.content.textContent) {
+                content.innerHTML = `
+                    <div class="prose prose-invert max-w-none mb-6">
+                        <div class="whitespace-pre-wrap" style="color: var(--text-color);">
+                            ${module.content.textContent.replace(/\n/g, '<br>')}
+                        </div>
+                    </div>
+                `;
+            } else if (module.type === 'download' && module.content.downloadUrl) {
+                content.innerHTML = `
+                    <div class="text-center py-12">
+                        <svg class="w-16 h-16 mx-auto mb-4" style="color: var(--primary-color);" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14,2 14,8 20,8"/>
+                            <path d="m12 18-4-4 4-4"/>
+                        </svg>
+                        <h3 class="text-xl font-semibold mb-4" style="color: var(--text-color);">
+                            Arquivo para Download
+                        </h3>
+                        <button onclick="window.open('${module.content.downloadUrl}', '_blank')" 
+                                class="px-6 py-3 rounded font-semibold flex items-center gap-2 mx-auto"
+                                style="background-color: var(--primary-color); color: var(--text-color);">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                                <path d="m12 18-4-4 4-4"/>
+                            </svg>
+                            Baixar Arquivo
+                        </button>
+                    </div>
+                `;
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('moduleModal').classList.add('hidden');
+        }
+
+        function searchModules(query) {
+            const grid = document.getElementById('modulesGrid');
+            const cards = grid.querySelectorAll('.module-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                const searchTerm = query.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm) || searchTerm === '') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        document.getElementById('moduleModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
